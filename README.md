@@ -8,7 +8,7 @@ Sitio estático. El contenido vive en `data/*.json`; el diseño, en `tools/build
 python3 tools/build.py   # regenera public/*.html a partir de data/
 ```
 
-La carpeta `public/` es lo que se publica en SiteGround. Se puede probar en local con
+La carpeta `public/` es lo que se publica en GitHub Pages. Se puede probar en local con
 `cd public && python3 -m http.server`.
 
 ## Contenido (`data/`)
@@ -40,10 +40,12 @@ La página de Notion «Contenido del sitio · RPLP» tiene cuatro tablas (Convoc
   secreto de GitHub `NOTION_TOKEN`. Sin él, la sincronización no hace nada.
 - Pruebas (no necesitan token ni red): `python3 -m unittest tools/test_notion_sync.py -v`
 
-## Publicación en SiteGround
+## Publicación en GitHub Pages
 
 El flujo `.github/workflows/sync-y-publica.yml` sincroniza cada 30 minutos (o a mano), reconstruye el sitio y, solo si
-cambió `data/`, hace commit y sube `public/` por rsync/SSH. Secretos de GitHub: `NOTION_TOKEN`, `SITEGROUND_HOST`,
-`SITEGROUND_USER`, `SITEGROUND_PORT`, `SITEGROUND_PATH`, `SITEGROUND_SSH_KEY`. Los despliegues automáticos están
-apagados hasta crear la variable de repositorio `DEPLOY_ENABLED=true`; antes, usa «Run workflow» con `dry-run`.
-No usa `--delete`.
+cambió `data/` (o si alguien sube cambios a `main`, o se lanza a mano), lo publica en GitHub Pages.
+El dominio `redperiodistaslatam.com` sigue registrado en SiteGround; solo se añaden registros en su zona DNS
+(cuatro `A`, cuatro `AAAA` para la raíz y un `CNAME` para `www`). El dominio se configura en
+Settings → Pages del repositorio (con publicación por flujo de Actions no hace falta un archivo `CNAME`).
+
+Secreto de GitHub necesario: `NOTION_TOKEN`.

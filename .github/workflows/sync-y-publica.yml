@@ -1,18 +1,12 @@
 name: Sincronizar y publicar
 
 # Sincroniza el contenido desde Notion cada 30 minutos (o a mano), reconstruye el sitio
-# y lo sube a SiteGround. Todo en un solo flujo: un commit hecho con GITHUB_TOKEN no dispara
-# otros flujos con `on: push`, así que el despliegue no puede ir en un flujo aparte.
+# y lo publica en GitHub Pages. Todo en un solo flujo: un commit hecho con GITHUB_TOKEN no
+# dispara otros flujos con `on: push`, así que la publicación no puede ir en un flujo aparte.
 on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
-    inputs:
-      modo:
-        description: "dry-run = solo lista qué se subiría; real = sube los archivos"
-        type: choice
-        options: [dry-run, real]
-        default: dry-run
   push:
     branches: [main]
     paths: ["public/**", "data/**", "tools/**", ".github/workflows/**"]
@@ -62,50 +56,25 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-  deploy:
+  publica:
+    # Publica si cambió el contenido, si alguien subió cambios a main o si se pidió a mano.
     needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    env:
-      SG_HOST: ${{ secrets.SITEGROUND_HOST }}
-      SG_USER: ${{ secrets.SITEGROUND_USER }}
-      SG_PORT: ${{ secrets.SITEGROUND_PORT }}
-      SG_PATH: ${{ secrets.SITEGROUND_PATH }}
-      SG_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Decidir si se despliega
-        id: decide
-        run: |
-          mode=skip
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            mode="${{ inputs.modo }}"
-          elif [ "${{ needs.sync.outputs.changed }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
-            # Los despliegues automáticos solo se activan con la variable DEPLOY_ENABLED=true,
-            # después de revisar un dry-run.
-            if [ "${{ vars.DEPLOY_ENABLED }}" = "true" ]; then mode=real; fi
-          fi
-          if [ "$mode" != "skip" ] && { [ -z "$SG_HOST" ] || [ -z "$SG_USER" ] || [ -z "$SG_PORT" ] || [ -z "$SG_PATH" ] || [ -z "$SG_KEY" ]; }; then
-            echo "Faltan secretos de SiteGround: no se despliega."
-            mode=skip
-          fi
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          echo "Modo: $mode"
-
       - uses: actions/checkout@v4
-        if: steps.decide.outputs.mode != 'skip'
         with:
           ref: ${{ github.ref }}
-
-      - name: Preparar SSH
-        if: steps.decide.outputs.mode != 'skip'
-        run: |
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$SG_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$SG_PORT" "$SG_HOST" >> ~/.ssh/known_hosts
-
-      - name: Subir con rsync
-        if: steps.decide.outputs.mode != 'skip'
-        run: |
-          flags="-rltz --itemize-changes --exclude=.git --exclude=.github --exclude=.well-known --exclude=cgi-bin --exclude=.DS_Store"
-          if [ "${{ steps.decide.outputs.mode }}" = "dry-run" ]; then flags="$flags --dry-run"; fi
-          # Sin --delete: nunca se borra nada del servidor.
-          rsync $flags -e "ssh -p $SG_PORT -i ~/.ssh/deploy_key" public/ "$SG_USER@$SG_HOST:$SG_PATH/"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
