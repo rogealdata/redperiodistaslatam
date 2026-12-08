@@ -5,18 +5,25 @@ Solo biblioteca estándar. Uso:  python3 tools/build.py
 El diseño vive aquí (plantillas) y en public/css/styles.css; el contenido, en data/.
 """
 import json
+import os
 import pathlib
+import re
 from html import escape as e
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-OUT = ROOT / "public"
+DATA = pathlib.Path(os.environ.get("RPLP_DATA", ROOT / "data"))
+OUT = pathlib.Path(os.environ.get("RPLP_OUT", ROOT / "public"))
 
 TIPOS = {  # color de cada tipo de convocatoria
     "Beca": "var(--red)", "Formación": "var(--blue)", "Residencia": "var(--green)",
     "Convocatoria": "var(--yellow)", "Recursos": "var(--blue)",
 }
 COLORES = ["c0", "c1", "c2", "c3"]
+
+
+def x(s):
+    """Escapa el texto y convierte *cursivas* (de Notion) en <em> seguro."""
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", e(str(s)))
 
 
 def load(name):
@@ -65,8 +72,8 @@ def boletines_publicos():
 
 def enlace(texto, url, cls="link"):
     if url and url.startswith("http"):
-        return f'<a class="{cls}" href="{e(url)}" rel="noopener">{e(texto)}</a>'
-    return f"<span>{e(texto)}</span>"
+        return f'<a class="{cls}" href="{e(url)}" rel="noopener">{x(texto)}</a>'
+    return f"<span>{x(texto)}</span>"
 
 
 # ---------- piezas comunes ----------
@@ -129,7 +136,7 @@ def page(filename, title, current, body, desc):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(full_title)}</title>
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(desc.replace('*', ''))}">
 <meta name="theme-color" content="#312D44">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
@@ -153,14 +160,14 @@ def page(filename, title, current, body, desc):
 def p_index():
     ops = convocatorias_publicas()[:3]
     mini = "".join(f'''<div class="op-mini"><div class="tagline"><span class="dot" style="background:{TIPOS.get(o['tipo'], 'var(--fg)')}"></span><p class="tag">{e(o['tipo'])}</p></div>
-<a href="oportunidades.html">{e(o['titulo'])}</a><p class="date">Cierra el {e(fecha_txt(o.get('fecha_limite')))}</p></div>''' for o in ops)
+<a href="oportunidades.html">{x(o['titulo'])}</a><p class="date">Cierra el {e(fecha_txt(o.get('fecha_limite')))}</p></div>''' for o in ops)
     cols = ["var(--red)", "var(--blue)", "var(--green)"]
     cards = "".join(f'''<article class="card3"><div class="ph" role="img" aria-label="Espacio para ilustración o fotografía del boletín"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="{160 + 30 * (k - 1)}" cy="100" r="46" fill="{cols[k]}"/></svg><span>Imagen · [crédito]</span></div>
-<p class="kicker">Boletín mensual · [mes]</p><h3><a href="newsletter.html">{e(pt['titulo'])}</a></h3><p>{e(pt['texto'])}</p></article>''' for k, pt in enumerate(SITE["boletin_partes"]))
+<p class="kicker">Boletín mensual · [mes]</p><h3><a href="newsletter.html">{x(pt['titulo'])}</a></h3><p>{x(pt['texto'])}</p></article>''' for k, pt in enumerate(SITE["boletin_partes"]))
     gente = directorio_publico()[:6]
-    avatars = "".join(f'''<div><p class="avatar {COLORES[k % 4]}" aria-hidden="true">{e(iniciales(p['nombre']))}</p><p class="pm-name">{e(p['nombre'])}</p><p class="pm-sub">{e(p['especialidades'])}</p></div>''' for k, p in enumerate(gente))
+    avatars = "".join(f'''<div><p class="avatar {COLORES[k % 4]}" aria-hidden="true">{e(iniciales(p['nombre']))}</p><p class="pm-name">{x(p['nombre'])}</p><p class="pm-sub">{x(p['especialidades'])}</p></div>''' for k, p in enumerate(gente))
     body = f'''<section class="night"><div class="wrap hero">
-<div class="hero-copy"><h1>{e(SITE['lema'])}</h1><p class="lead">{e(SITE['bajada'])}</p>
+<div class="hero-copy"><h1>{x(SITE['lema'])}</h1><p class="lead">{x(SITE['bajada'])}</p>
 <div class="btns"><a class="btn btn-yellow btn-lg" href="unete.html">Únete a la red</a><a class="btn btn-light btn-lg" href="oportunidades.html">Ver oportunidades</a></div></div>
 <svg width="420" height="360" viewBox="0 0 420 360" role="img" aria-label="Cuatro personas representadas por nodos de colores, conectadas por líneas"><line x1="60" y1="270" x2="150" y2="70" stroke="#8E8A9F" stroke-width="4"/><line x1="150" y1="70" x2="270" y2="230" stroke="#8E8A9F" stroke-width="4"/><line x1="270" y1="230" x2="360" y2="90" stroke="#8E8A9F" stroke-width="4"/><line x1="60" y1="270" x2="270" y2="230" stroke="#8E8A9F" stroke-width="4"/><circle cx="60" cy="270" r="38" fill="#EC5B60"/><circle cx="150" cy="70" r="38" fill="#F7CA5A"/><circle cx="270" cy="230" r="38" fill="#3A5AF6"/><circle cx="360" cy="90" r="38" fill="#49A22E"/></svg>
 </div></section>
@@ -175,7 +182,7 @@ def p_index():
 </div>
 <section class="wrap" style="padding-top:24px;padding-bottom:64px"><div class="sec-head"><h2>Newsletter</h2><a class="link" href="newsletter.html" style="text-decoration:none">Ver todos los boletines</a></div><div class="cards3">{cards}</div></section>
 <section class="about"><div class="wrap about-in">
-<div class="about-copy"><p class="eyebrow">Quiénes somos</p><h2>Una red para quienes cuentan Latinoamérica desde París</h2><p>{e(SITE['mision'])}</p><a class="btn btn-night" href="directorio.html">Conoce a quienes la integran</a></div>
+<div class="about-copy"><p class="eyebrow">Quiénes somos</p><h2>Una red para quienes cuentan Latinoamérica desde París</h2><p>{x(SITE['mision'])}</p><a class="btn btn-night" href="directorio.html">Conoce a quienes la integran</a></div>
 <div class="people-mini"><div class="pm-grid">{avatars}</div><p class="muted" style="margin:24px 0 0;font-size:14px">Solo se publican los perfiles de quienes dan su autorización.</p></div>
 </div></section>'''
     page("index.html", "Inicio", "inicio", body, SITE["bajada"])
@@ -183,13 +190,13 @@ def p_index():
 
 def p_quienes():
     cols = ["c0", "c1", "c3", "c2"]
-    objs = "".join(f'<div class="obj"><p class="num {cols[k % 4]}">{k + 1}</p><p>{e(t)}</p></div>' for k, t in enumerate(SITE["objetivos"]))
-    valores = "".join(f'<p class="pill">{e(v)}</p>' for v in SITE["valores"])
+    objs = "".join(f'<div class="obj"><p class="num {cols[k % 4]}">{k + 1}</p><p>{x(t)}</p></div>' for k, t in enumerate(SITE["objetivos"]))
+    valores = "".join(f'<p class="pill">{x(v)}</p>' for v in SITE["valores"])
     body = f'''<section class="night"><div class="wrap band qs-hero">
-<div class="stack" style="gap:22px;flex:1 1 520px;min-width:0"><p class="eyebrow">Quiénes somos</p><h1>Contamos historias desde lejos</h1><p class="lead">{e(SITE['fundacion'])}</p></div>
+<div class="stack" style="gap:22px;flex:1 1 520px;min-width:0"><p class="eyebrow">Quiénes somos</p><h1>Contamos historias desde lejos</h1><p class="lead">{x(SITE['fundacion'])}</p></div>
 <img class="logo-v" src="img/logo-vertical-claro.png" width="520" height="574" alt="Logotipo vertical de la RPLP sobre fondo claro">
 </div></section>
-<div class="wrap two"><div class="panel"><p class="eyebrow">Misión</p><p class="t">{e(SITE['mision'])}</p></div><div class="panel"><p class="eyebrow">Visión</p><p class="t">{e(SITE['vision'])}</p></div></div>
+<div class="wrap two"><div class="panel"><p class="eyebrow">Misión</p><p class="t">{x(SITE['mision'])}</p></div><div class="panel"><p class="eyebrow">Visión</p><p class="t">{x(SITE['vision'])}</p></div></div>
 <section class="wrap" style="padding-top:56px"><div class="sec-head" style="margin-bottom:28px"><h2>Objetivos</h2></div><div class="objs">{objs}</div></section>
 <section class="wrap" style="padding-top:56px"><p class="eyebrow" style="margin-bottom:16px">Valores <span class="tbc">[Por confirmar]</span></p><div class="pills">{valores}</div></section>
 <section class="wrap" style="padding-top:56px;padding-bottom:80px"><div class="cta-band"><div style="flex:1 1 420px;min-width:0"><h3>Conoce a quienes integran la red</h3><p>El directorio reúne a periodistas de Latinoamérica en París, por especialidad, idioma y país de origen.</p></div><a class="btn btn-yellow" href="directorio.html">Ver el directorio</a></div></section>'''
@@ -202,7 +209,7 @@ def p_directorio():
     for k, p in enumerate(gente):
         link = enlace(p["enlace"], p.get("enlace_url", p["enlace"])) if p.get("enlace") else ""
         cards += f'''<article class="person" data-item><div class="photo {COLORES[k % 4]}" role="img" aria-label="Espacio para el retrato de {e(p['nombre'])}">{e(iniciales(p['nombre']))}</div>
-<p class="nm">{e(p['nombre'])}</p><p class="sp">{e(p['especialidades'])}</p><p class="ln">{e(p['idiomas'])} · {e(p['pais'])}</p>{link}</article>'''
+<p class="nm">{x(p['nombre'])}</p><p class="sp">{x(p['especialidades'])}</p><p class="ln">{x(p['idiomas'])} · {x(p['pais'])}</p>{link}</article>'''
     body = f'''<section class="night"><div class="wrap band stack" style="gap:22px"><p class="eyebrow">Directorio</p><h1 style="max-width:940px">Periodistas de Latinoamérica en París</h1><p class="lead">Encuentra a una colega por especialidad, idioma o país de origen. Solo aparecen quienes dan su autorización.</p></div></section>
 <section class="wrap" style="padding-top:40px;padding-bottom:40px">
 <div class="sec-head"><h2>Nuestras periodistas</h2><p>{len(gente)} perfiles</p></div>
@@ -227,9 +234,9 @@ def p_oportunidades():
         etiqueta = "ACTUALIZADA" if o["tipo"] == "Recursos" else "CIERRA"
         ver = enlace("Ver convocatoria", o.get("enlace", "")) if o.get("enlace") else ""
         filas += f'''<div class="op" data-item data-tipo="{e(o['tipo'])}"><div class="when"><p class="l">{etiqueta}</p><p class="d">{e(fecha_txt(o.get('fecha_limite')))}</p></div>
-<div class="what"><div class="tagline"><span class="dot" style="background:{TIPOS.get(o['tipo'], 'var(--fg)')}"></span><p class="tag">{e(o['tipo'])}</p></div><span class="ti">{e(o['titulo'])}</span><p>{e(o['organizacion'])}</p>{ver}</div></div>'''
+<div class="what"><div class="tagline"><span class="dot" style="background:{TIPOS.get(o['tipo'], 'var(--fg)')}"></span><p class="tag">{e(o['tipo'])}</p></div><span class="ti">{x(o['titulo'])}</span><p>{x(o['organizacion'])}</p>{ver}</div></div>'''
     recursos = "".join(
-        (f'<a href="{e(r["enlace"])}" rel="noopener">{e(r["titulo"])}</a>' if r.get("enlace") else f'<p style="text-decoration:underline">{e(r["titulo"])}</p>') for r in SITE["recursos"])
+        (f'<a href="{e(r["enlace"])}" rel="noopener">{x(r["titulo"])}</a>' if r.get("enlace") else f'<p style="text-decoration:underline">{x(r["titulo"])}</p>') for r in SITE["recursos"])
     body = f'''<section class="night"><div class="wrap band stack" style="gap:22px"><p class="eyebrow">Oportunidades</p><h1 style="max-width:940px">Convocatorias, becas y recursos para hacer periodismo desde aquí</h1><p class="lead">Reunimos lo que encontramos para que no lo busques sola. Cada oportunidad lleva su fecha límite y un enlace claro.</p></div></section>
 <div class="wrap" style="padding-top:36px"><div class="tools" data-filter-group="[data-item]"><p class="lbl">FILTRAR</p>{chips}</div></div>
 <div class="wrap" style="padding-top:28px;padding-bottom:72px"><div class="ops-wrap">
@@ -243,8 +250,8 @@ def p_oportunidades():
 
 def p_newsletter():
     cols = ["var(--red)", "var(--blue)", "var(--green)"]
-    partes = "".join(f'''<section class="part"><div class="k"><span class="dot" style="width:14px;height:14px;background:{cols[k % 3]}"></span><p>PARTE {k + 1}</p></div><h3>{e(pt['titulo'])}</h3><p>{e(pt['texto'])}</p><p class="pt">[Primer punto del boletín]</p><p class="pt">[Segundo punto del boletín]</p><p class="pt">[Tercer punto del boletín]</p></section>''' for k, pt in enumerate(SITE["boletin_partes"]))
-    arch = "".join(f'''<div class="archive-row"><p class="m">{e(b['mes'])}</p><p class="r">{e(b['resumen'])}</p>{enlace('Leer boletín', b.get('enlace', '')) if b.get('enlace') else ''}</div>''' for b in boletines_publicos())
+    partes = "".join(f'''<section class="part"><div class="k"><span class="dot" style="width:14px;height:14px;background:{cols[k % 3]}"></span><p>PARTE {k + 1}</p></div><h3>{x(pt['titulo'])}</h3><p>{x(pt['texto'])}</p><p class="pt">[Primer punto del boletín]</p><p class="pt">[Segundo punto del boletín]</p><p class="pt">[Tercer punto del boletín]</p></section>''' for k, pt in enumerate(SITE["boletin_partes"]))
+    arch = "".join(f'''<div class="archive-row"><p class="m">{x(b['mes'])}</p><p class="r">{x(b['resumen'])}</p>{enlace('Leer boletín', b.get('enlace', '')) if b.get('enlace') else ''}</div>''' for b in boletines_publicos())
     body = f'''<section class="night"><div class="wrap band stack" style="gap:22px"><p class="eyebrow">Newsletter</p><h1 style="max-width:960px">Cada mes, lo que pasa en la red</h1><p class="lead">Un boletín mensual con tres partes: oportunidades, reuniones de la red y cultura de la red.</p>
 <form class="nl-form" data-form data-endpoint="{e(SITE['newsletter_endpoint'])}" data-to="{e(SITE['correo'])}" data-subject="Quiero recibir el boletín" aria-label="Recibir el boletín">
 <label class="vh" for="correo-boletin">Correo electrónico</label><input id="correo-boletin" type="email" required placeholder="tu@correo.com"><button class="btn btn-yellow" type="submit" style="font-size:18px">Recibir el boletín</button><p class="form-msg" role="status" style="flex:1 1 100%;margin:0"></p></form></div></section>
@@ -255,8 +262,8 @@ def p_newsletter():
 
 def p_unete():
     fondos = ["c0", "c1", "c2", "c3"]
-    ben = "".join(f'<div class="benefit"><p class="n {fondos[k % 4]}" style="margin-top:2px">{k + 1}</p><div><h3>{e(b["titulo"])}</h3><p>{e(b["texto"])}</p></div></div>' for k, b in enumerate(SITE["beneficios"]))
-    req = "".join(f'<p class="t">{e(t)}</p>' for t in SITE["requisitos"])
+    ben = "".join(f'<div class="benefit"><p class="n {fondos[k % 4]}" style="margin-top:2px">{k + 1}</p><div><h3>{x(b["titulo"])}</h3><p>{x(b["texto"])}</p></div></div>' for k, b in enumerate(SITE["beneficios"]))
+    req = "".join(f'<p class="t">{x(t)}</p>' for t in SITE["requisitos"])
 
     def f(id_, label, ph, tipo="text", extra=""):
         return f'<div class="field"><label for="{id_}">{label}</label><input id="{id_}" type="{tipo}" placeholder="{e(ph)}" {extra}></div>'
@@ -265,7 +272,7 @@ def p_unete():
 <div class="join-left">
 <div class="stack" style="gap:14px"><p class="eyebrow">Requisitos <span class="tbc">[Por confirmar]</span></p>{req}</div>
 <div class="stack" style="gap:16px"><p class="eyebrow">Qué recibes</p><div class="benefits">{ben}</div></div>
-<div class="ask"><p class="eyebrow">Qué pedimos</p><p>{e(SITE['que_pedimos'])}</p></div>
+<div class="ask"><p class="eyebrow">Qué pedimos</p><p>{x(SITE['que_pedimos'])}</p></div>
 </div>
 <form class="form" data-form data-endpoint="{e(SITE['form_endpoint'])}" data-to="{e(SITE['correo'])}" data-subject="Solicitud para unirme a la RPLP" aria-label="Solicitud para unirse a la red">
 <p class="ft">Cuéntanos quién eres</p>
