@@ -1,0 +1,79 @@
+{
+  "nombre": "Red de Periodistas de Latinoamérica en París",
+  "siglas": "RPLP",
+  "correo": "redperiodistaslatam@gmail.com",
+  "instagram": "https://www.instagram.com/redperiodistaslatam",
+  "facebook": "https://www.facebook.com/redperiodistaslatam",
+  "lema": "Historias con rigor y acento propio.",
+  "bajada": "Una comunidad que comparte oportunidades, se reúne y se acompaña en el camino.",
+  "mision": "Conectamos a periodistas de Latinoamérica en París para hacer comunidad y fortalecer nuestra labor. Impulsamos espacios para que el periodismo sea un oficio digno y valorado.",
+  "vision": "Ser la comunidad de referencia del periodismo latinoamericano en Europa: una red sólida, reconocida y autónoma que amplía las voces de Latinoamérica en la conversación pública europea.",
+  "fundacion": "Somos una comunidad de periodistas y comunicadores de Latinoamérica que trabajan en París. Nos fundamos el 15 de marzo de 2026.",
+  "objetivos": [
+    "Facilitar el trabajo de las personas periodistas de Latinoamérica en París y su camino hacia la carte de presse.",
+    "Crear alianzas con otros organismos para impulsar el periodismo latinoamericano en la región.",
+    "Obtener financiamiento para proyectos periodísticos.",
+    "Proveer espacios físicos para que lxs miembros puedan utilizar para trabajar óptimamente, ya sea para llevar a cabo entrevistas, grabar audio y/o video o escribir."
+  ],
+  "valores": [
+    "Comunidad y solidaridad",
+    "Rigor",
+    "Independencia",
+    "Dignidad laboral",
+    "Diversidad e inclusión",
+    "Transparencia"
+  ],
+  "requisitos": [
+    "Puede unirse toda persona de origen latinoamericano que se dedique al periodismo en París y se identifique como periodista.",
+    "Las personas creadoras de contenido se aceptan según el tipo de producto que hacen: sin fines publicitarios y con fines de comunicación cercanos a los principios periodísticos."
+  ],
+  "beneficios": [
+    {
+      "titulo": "Comunidad",
+      "texto": "Un sistema de sostén social y profesional: base de datos de contactos periodísticos, acompañamiento en la realización de proyectos, calendario de eventos en la región e invitaciones de prensa privilegiadas."
+    },
+    {
+      "titulo": "Credencial de miembro",
+      "texto": "Un pase oficial de la RPLP para que uses en tus eventos."
+    },
+    {
+      "titulo": "Lista mensual de oportunidades",
+      "texto": "Acceso exclusivo a becas, formación, residencias y convocatorias para facilitar e impulsar tu trabajo."
+    },
+    {
+      "titulo": "Uso autorizado de la marca",
+      "texto": "Para firmar tu correo y presentar tu trabajo como parte de la red."
+    }
+  ],
+  "que_pedimos": "Cumplir los principios éticos y editoriales de la red y participar activamente.",
+  "boletin_partes": [
+    {
+      "titulo": "Oportunidades",
+      "texto": "Becas, formación, residencias y convocatorias, con fecha límite y enlace."
+    },
+    {
+      "titulo": "Reuniones de la red",
+      "texto": "Encuentros del mes: fecha, lugar y cómo apuntarte."
+    },
+    {
+      "titulo": "Cultura de la red",
+      "texto": "Lo que leemos, escuchamos y celebramos entre colegas."
+    }
+  ],
+  "recursos": [
+    {
+      "titulo": "Guía: la carte de presse paso a paso",
+      "enlace": ""
+    },
+    {
+      "titulo": "Cómo facturar como periodista freelance",
+      "enlace": ""
+    },
+    {
+      "titulo": "Derechos de autoría y créditos en tu trabajo",
+      "enlace": ""
+    }
+  ],
+  "form_endpoint": "",
+  "newsletter_endpoint": ""
+}

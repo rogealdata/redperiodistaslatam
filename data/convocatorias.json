@@ -1,0 +1,65 @@
+[
+  {
+    "titulo": "[Nombre de la beca] para periodistas de Latinoamérica",
+    "tipo": "Beca",
+    "fecha_limite": null,
+    "organizacion": "[Organización convocante]",
+    "enlace": "",
+    "acceso": "Pública",
+    "publicar": true
+  },
+  {
+    "titulo": "Taller de verificación de datos en francés",
+    "tipo": "Formación",
+    "fecha_limite": null,
+    "organizacion": "[Organización convocante]",
+    "enlace": "",
+    "acceso": "Pública",
+    "publicar": true
+  },
+  {
+    "titulo": "Residencia de reportaje en Europa",
+    "tipo": "Residencia",
+    "fecha_limite": null,
+    "organizacion": "[Organización convocante]",
+    "enlace": "",
+    "acceso": "Pública",
+    "publicar": true
+  },
+  {
+    "titulo": "Concurso de periodismo [nombre del premio]",
+    "tipo": "Convocatoria",
+    "fecha_limite": null,
+    "organizacion": "[Organización convocante]",
+    "enlace": "",
+    "acceso": "Pública",
+    "publicar": true
+  },
+  {
+    "titulo": "Curso de francés para periodistas",
+    "tipo": "Formación",
+    "fecha_limite": null,
+    "organizacion": "[Organización convocante]",
+    "enlace": "",
+    "acceso": "Pública",
+    "publicar": true
+  },
+  {
+    "titulo": "Financiamiento para proyectos periodísticos",
+    "tipo": "Beca",
+    "fecha_limite": null,
+    "organizacion": "[Organización convocante]",
+    "enlace": "",
+    "acceso": "Miembros",
+    "publicar": true
+  },
+  {
+    "titulo": "Guía: la carte de presse paso a paso",
+    "tipo": "Recursos",
+    "fecha_limite": null,
+    "organizacion": "Red de Periodistas de Latinoamérica en París",
+    "enlace": "",
+    "acceso": "Pública",
+    "publicar": true
+  }
+]

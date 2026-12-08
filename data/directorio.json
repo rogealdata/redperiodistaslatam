@@ -1,0 +1,34 @@
+[
+  {
+    "nombre": "[Nombre Apellido]",
+    "especialidades": "[Política, cultura]",
+    "idiomas": "[Español, francés]",
+    "pais": "[País de origen]",
+    "enlace": "[Sitio web o perfil profesional]",
+    "autoriza_publicar": true
+  },
+  {
+    "nombre": "[Nombre Apellido]",
+    "especialidades": "[Datos, economía]",
+    "idiomas": "[Español, inglés]",
+    "pais": "[País de origen]",
+    "enlace": "[Sitio web o perfil profesional]",
+    "autoriza_publicar": true
+  },
+  {
+    "nombre": "[Nombre Apellido]",
+    "especialidades": "[Fotografía]",
+    "idiomas": "[Español, francés]",
+    "pais": "[País de origen]",
+    "enlace": "[Sitio web o perfil profesional]",
+    "autoriza_publicar": true
+  },
+  {
+    "nombre": "[Nombre Apellido]",
+    "especialidades": "[Audio, podcast]",
+    "idiomas": "[Español]",
+    "pais": "[País de origen]",
+    "enlace": "[Sitio web o perfil profesional]",
+    "autoriza_publicar": false
+  }
+]
