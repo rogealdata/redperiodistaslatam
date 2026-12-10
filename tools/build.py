@@ -31,6 +31,18 @@ def load(name):
 
 
 SITE = load("site.json")
+
+
+def _asset_version():
+    import hashlib
+    h = hashlib.md5()
+    for f in ("css/styles.css", "js/site.js"):
+        h.update((ROOT / "public" / f).read_bytes())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _asset_version()
+
 CONV = load("convocatorias.json")
 DIR = load("directorio.json")
 BOL = load("boletines.json")
@@ -143,7 +155,7 @@ def page(filename, title, current, body, desc):
 <meta name="description" content="{e(desc.replace('*', ''))}">
 <meta name="theme-color" content="#312D44">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v={ASSET_V}">
 <script>try{{var t=localStorage.getItem('rplp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
 <body>
@@ -153,7 +165,7 @@ def page(filename, title, current, body, desc):
 {body}
 </main>
 {footer()}
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''

@@ -55,8 +55,9 @@ a:hover{opacity:.82}
 :root[data-theme="dark"] .logo-light{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-dark{display:block}:root:not([data-theme="light"]) .logo-light{display:none}}
 .cta-slot{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
-.btn-sub{display:inline-flex;align-items:center;gap:9px;background:transparent;color:var(--fg);border-color:var(--fg)}
-.btn-sub svg{width:18px;height:18px;color:#FF6719;flex:none}
+.cta-slot .btn{white-space:nowrap}
+.btn-sub{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;line-height:1;background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn-sub svg{display:block;width:18px;height:18px;color:#FF6719;flex:none}
 .btn-sub:hover{background:var(--fg);color:var(--bg)}
 @media (max-width:1000px){.nav-row{display:flex;flex-wrap:wrap}.brand{order:-1;width:100%}.nav,.cta-slot{flex:1 1 100%}.cta-slot{justify-content:flex-start}}
 
