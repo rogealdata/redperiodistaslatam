@@ -165,8 +165,8 @@ def p_index():
     mini = "".join(f'''<div class="op-mini"><div class="tagline"><span class="dot" style="background:{TIPOS.get(o['tipo'], 'var(--fg)')}"></span><p class="tag">{e(o['tipo'])}</p></div>
 <a href="oportunidades.html">{x(o['titulo'])}</a><p class="date">Cierra el {e(fecha_txt(o.get('fecha_limite')))}</p></div>''' for o in ops)
     cols = ["var(--red)", "var(--blue)", "var(--green)"]
-    cards = "".join(f'''<article class="card3"><div class="ph" role="img" aria-label="Espacio para ilustración o fotografía del boletín"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="{160 + 30 * (k - 1)}" cy="100" r="46" fill="{cols[k]}"/></svg><span>Imagen · [crédito]</span></div>
-<p class="kicker">Boletín mensual · [mes]</p><h3><a href="{e(SITE['substack'])}" target="_blank" rel="noopener">{x(pt['titulo'])}</a></h3><p>{x(pt['texto'])}</p></article>''' for k, pt in enumerate(SITE["boletin_partes"]))
+    cards = "".join(f'''<article class="card3"><div class="ph" role="img" aria-label="Espacio para ilustración o fotografía del newsletter"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="{160 + 30 * (k - 1)}" cy="100" r="46" fill="{cols[k]}"/></svg><span>Imagen · [crédito]</span></div>
+<p class="kicker">Newsletter mensual · [mes]</p><h3><a href="{e(SITE['substack'])}" target="_blank" rel="noopener">{x(pt['titulo'])}</a></h3><p>{x(pt['texto'])}</p></article>''' for k, pt in enumerate(SITE["boletin_partes"]))
     gente = directorio_publico()[:6]
     avatars = "".join(f'''<div><p class="avatar {COLORES[k % 4]}" aria-hidden="true">{e(iniciales(p['nombre']))}</p><p class="pm-name">{x(p['nombre'])}</p><p class="pm-sub">{x(p['especialidades'])}</p></div>''' for k, p in enumerate(gente))
     body = f'''<section class="night"><div class="wrap hero">
@@ -175,11 +175,11 @@ def p_index():
 <svg width="420" height="360" viewBox="0 0 420 360" role="img" aria-label="Cuatro personas representadas por nodos de colores, conectadas por líneas"><line x1="60" y1="270" x2="150" y2="70" stroke="#8E8A9F" stroke-width="4"/><line x1="150" y1="70" x2="270" y2="230" stroke="#8E8A9F" stroke-width="4"/><line x1="270" y1="230" x2="360" y2="90" stroke="#8E8A9F" stroke-width="4"/><line x1="60" y1="270" x2="270" y2="230" stroke="#8E8A9F" stroke-width="4"/><circle cx="60" cy="270" r="38" fill="#EC5B60"/><circle cx="150" cy="70" r="38" fill="#F7CA5A"/><circle cx="270" cy="230" r="38" fill="#3A5AF6"/><circle cx="360" cy="90" r="38" fill="#49A22E"/></svg>
 </div></section>
 <div class="wrap home-grid">
-<article class="feature"><div class="ph" role="img" aria-label="Espacio para la fotografía de la portada del boletín"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="110" y1="290" x2="250" y2="120" stroke="#8E8A9F" stroke-width="3"/><line x1="250" y1="120" x2="420" y2="250" stroke="#8E8A9F" stroke-width="3"/><line x1="420" y1="250" x2="540" y2="110" stroke="#8E8A9F" stroke-width="3"/><circle cx="110" cy="290" r="26" fill="#EC5B60"/><circle cx="250" cy="120" r="26" fill="#F7CA5A"/><circle cx="420" cy="250" r="26" fill="#3A5AF6"/><circle cx="540" cy="110" r="26" fill="#49A22E"/></svg><span>Fotografía · [crédito de la autoría]</span></div>
+<article class="feature"><div class="ph" role="img" aria-label="Espacio para la fotografía de la portada del newsletter"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="110" y1="290" x2="250" y2="120" stroke="#8E8A9F" stroke-width="3"/><line x1="250" y1="120" x2="420" y2="250" stroke="#8E8A9F" stroke-width="3"/><line x1="420" y1="250" x2="540" y2="110" stroke="#8E8A9F" stroke-width="3"/><circle cx="110" cy="290" r="26" fill="#EC5B60"/><circle cx="250" cy="120" r="26" fill="#F7CA5A"/><circle cx="420" cy="250" r="26" fill="#3A5AF6"/><circle cx="540" cy="110" r="26" fill="#49A22E"/></svg><span>Fotografía · [crédito de la autoría]</span></div>
 <p class="eyebrow">Substack · [mes y año]</p>
-<h2><a href="{e(SITE['substack'])}" target="_blank" rel="noopener">El boletín del mes: oportunidades, reuniones y cultura de la red</a></h2>
+<h2><a href="{e(SITE['substack'])}" target="_blank" rel="noopener">El newsletter del mes: oportunidades, reuniones y cultura de la red</a></h2>
 <p>Cada mes reunimos en un solo correo lo que necesitas saber para trabajar y vivir el periodismo desde París.</p>
-<a class="link" href="{e(SITE['substack'])}" target="_blank" rel="noopener">Leer el boletín</a></article>
+<a class="link" href="{e(SITE['substack'])}" target="_blank" rel="noopener">Leer el newsletter</a></article>
 <aside class="side"><div class="box"><div class="box-head"><p>OPORTUNIDADES</p><a href="oportunidades.html">Ver todas</a></div>{mini}</div>
 <div class="night join"><p class="eyebrow">ÚNETE</p><p class="big">¿Eres periodista latinx en París? Este es tu espacio.</p><a class="btn btn-yellow" href="unete.html">Únete</a></div></aside>
 </div>
