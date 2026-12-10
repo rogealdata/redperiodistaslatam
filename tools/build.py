@@ -80,6 +80,7 @@ def enlace(texto, url, cls="link"):
 ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg>'
 ICON_FB = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.5-3.2h-3.1V8.4c0-.9.4-1.6 1.7-1.6h1.5V4.1c-.3 0-1.3-.1-2.3-.1-2.4 0-4 1.5-4 4.1v2.2H7.8v3.2h2.6V21h3.1z"/></svg>'
 ICON_MAIL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v.4l-9 5.6-9-5.6v-.4z"/><path d="M3 9.2v8.3A1.5 1.5 0 0 0 4.5 19h15a1.5 1.5 0 0 0 1.5-1.5V9.2l-9 5.6-9-5.6z"/></svg>'
+ICON_SUBSTACK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>'
 ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
 ICON_SUN = '<svg class="sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none"/></svg>'
 
@@ -93,7 +94,7 @@ EXT = ' target="_blank" rel="noopener"'
 def header(current):
     cur = ' aria-current="page"'
     nav = "".join(
-        f'<a href="{e(href)}"{cur if key == current else ""}{EXT if href.startswith("http") else ""}>{label}</a>' for key, href, label in NAV)
+        f'<a href="{e(href)}"{cur if key == current else ""}>{label}</a>' for key, href, label in NAV if key != "newsletter")
     return f'''<header class="site-header">
 <div class="wrap top-row">
 <a class="icon-btn" href="{e(SITE['instagram'])}" aria-label="Instagram" rel="noopener">{ICON_IG}</a>
@@ -107,7 +108,7 @@ def header(current):
 <img class="logo-light" src="img/logo-horizontal-claro.png" width="600" height="209" alt="Logotipo RPLP: {e(SITE['nombre'])}">
 <img class="logo-dark" src="img/logo-horizontal-oscuro.png" width="600" height="235" alt="Logotipo RPLP: {e(SITE['nombre'])}">
 </a>
-<div class="cta-slot"><a class="btn btn-yellow" href="unete.html">Únete</a></div>
+<div class="cta-slot"><a class="btn btn-sub" href="{e(SITE['substack'])}"{EXT}>{ICON_SUBSTACK}Substack</a><a class="btn btn-yellow" href="unete.html">Únete</a></div>
 </div>
 </header>'''
 
