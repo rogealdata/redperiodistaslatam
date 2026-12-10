@@ -118,7 +118,7 @@ def header(current):
 <nav class="nav" aria-label="Principal">{nav}</nav>
 <a class="brand" href="index.html" aria-label="{e(SITE['nombre'])}, inicio">
 <img class="logo-light" src="img/logo-horizontal-claro.png" width="600" height="209" alt="Logotipo RPLP: {e(SITE['nombre'])}">
-<img class="logo-dark" src="img/logo-horizontal-oscuro.png" width="600" height="235" alt="Logotipo RPLP: {e(SITE['nombre'])}">
+<img class="logo-dark" src="img/logo-horizontal-oscuro.png" width="594" height="229" alt="Logotipo RPLP: {e(SITE['nombre'])}">
 </a>
 <div class="cta-slot"><a class="btn btn-sub" href="{e(SITE['substack'])}"{EXT}>{ICON_SUBSTACK}Substack</a><a class="btn btn-yellow" href="unete.html">Únete</a></div>
 </div>
@@ -131,7 +131,7 @@ def footer():
 <div class="wrap foot">
 <div class="foot-top">
 <div class="foot-brand">
-<img src="img/logo-horizontal-oscuro.png" width="600" height="235" alt="Logotipo RPLP sobre fondo oscuro">
+<img src="img/logo-horizontal-oscuro.png" width="594" height="229" alt="Logotipo RPLP sobre fondo oscuro">
 <p>Contamos historias desde lejos.</p>
 </div>
 <div class="foot-cols">

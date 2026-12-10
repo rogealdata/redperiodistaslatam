@@ -42,7 +42,7 @@ a:hover{opacity:.82}
 :root[data-theme="dark"] .theme-btn .sun{display:block}
 :root[data-theme="dark"] .theme-btn .moon{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme-btn .sun{display:block}:root:not([data-theme="light"]) .theme-btn .moon{display:none}}
-.nav-row{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,.75fr);gap:16px 24px;align-items:center;padding-top:10px;padding-bottom:20px}
+.nav-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px 24px;align-items:center;padding-top:10px;padding-bottom:20px}
 .nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 .nav a{font-size:18px;font-weight:700;padding-bottom:6px;border-bottom:3px solid transparent}
 .nav a[aria-current="page"]{border-bottom-color:var(--fg)}
