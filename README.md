@@ -26,7 +26,7 @@ Las fechas límite van como `AAAA-MM-DD` o `null`. El contenido de ejemplo está
 
 Sin servicio configurado, el envío abre el correo del usuario con el mensaje ya redactado.
 Para usar un servicio (Formspree, Tally, etc.) escribe su dirección en `form_endpoint`
-(Únete) y `newsletter_endpoint` (boletín) dentro de `data/site.json`.
+(Únete) dentro de `data/site.json`. El enlace al Substack está en `substack` (mismo archivo).
 
 ## Notion como fuente del contenido
 

@@ -84,13 +84,16 @@ ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidd
 ICON_SUN = '<svg class="sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none"/></svg>'
 
 NAV = [("quienes", "quienes-somos.html", "Quiénes somos"), ("directorio", "directorio.html", "Directorio"),
-       ("oportunidades", "oportunidades.html", "Oportunidades"), ("newsletter", "newsletter.html", "Newsletter")]
+       ("oportunidades", "oportunidades.html", "Oportunidades"), ("newsletter", SITE["substack"], "Substack")]
+
+
+EXT = ' target="_blank" rel="noopener"'
 
 
 def header(current):
     cur = ' aria-current="page"'
     nav = "".join(
-        f'<a href="{href}"{cur if key == current else ""}>{label}</a>' for key, href, label in NAV)
+        f'<a href="{e(href)}"{cur if key == current else ""}{EXT if href.startswith("http") else ""}>{label}</a>' for key, href, label in NAV)
     return f'''<header class="site-header">
 <div class="wrap top-row">
 <a class="icon-btn" href="{e(SITE['instagram'])}" aria-label="Instagram" rel="noopener">{ICON_IG}</a>
@@ -110,7 +113,7 @@ def header(current):
 
 
 def footer():
-    secciones = "".join(f'<a href="{h}">{l}</a>' for _, h, l in NAV) + '<a href="unete.html" style="color:var(--yellow);font-weight:700">Únete</a>'
+    secciones = "".join(f'<a href="{e(h)}"{EXT if h.startswith("http") else ""}>{l}</a>' for _, h, l in NAV) + '<a href="unete.html" style="color:var(--yellow);font-weight:700">Únete</a>'
     return f'''<footer class="site-footer">
 <div class="wrap foot">
 <div class="foot-top">
@@ -163,7 +166,7 @@ def p_index():
 <a href="oportunidades.html">{x(o['titulo'])}</a><p class="date">Cierra el {e(fecha_txt(o.get('fecha_limite')))}</p></div>''' for o in ops)
     cols = ["var(--red)", "var(--blue)", "var(--green)"]
     cards = "".join(f'''<article class="card3"><div class="ph" role="img" aria-label="Espacio para ilustración o fotografía del boletín"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="{160 + 30 * (k - 1)}" cy="100" r="46" fill="{cols[k]}"/></svg><span>Imagen · [crédito]</span></div>
-<p class="kicker">Boletín mensual · [mes]</p><h3><a href="newsletter.html">{x(pt['titulo'])}</a></h3><p>{x(pt['texto'])}</p></article>''' for k, pt in enumerate(SITE["boletin_partes"]))
+<p class="kicker">Boletín mensual · [mes]</p><h3><a href="{e(SITE['substack'])}" target="_blank" rel="noopener">{x(pt['titulo'])}</a></h3><p>{x(pt['texto'])}</p></article>''' for k, pt in enumerate(SITE["boletin_partes"]))
     gente = directorio_publico()[:6]
     avatars = "".join(f'''<div><p class="avatar {COLORES[k % 4]}" aria-hidden="true">{e(iniciales(p['nombre']))}</p><p class="pm-name">{x(p['nombre'])}</p><p class="pm-sub">{x(p['especialidades'])}</p></div>''' for k, p in enumerate(gente))
     body = f'''<section class="night"><div class="wrap hero">
@@ -173,14 +176,14 @@ def p_index():
 </div></section>
 <div class="wrap home-grid">
 <article class="feature"><div class="ph" role="img" aria-label="Espacio para la fotografía de la portada del boletín"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="110" y1="290" x2="250" y2="120" stroke="#8E8A9F" stroke-width="3"/><line x1="250" y1="120" x2="420" y2="250" stroke="#8E8A9F" stroke-width="3"/><line x1="420" y1="250" x2="540" y2="110" stroke="#8E8A9F" stroke-width="3"/><circle cx="110" cy="290" r="26" fill="#EC5B60"/><circle cx="250" cy="120" r="26" fill="#F7CA5A"/><circle cx="420" cy="250" r="26" fill="#3A5AF6"/><circle cx="540" cy="110" r="26" fill="#49A22E"/></svg><span>Fotografía · [crédito de la autoría]</span></div>
-<p class="eyebrow">Newsletter · [mes y año]</p>
-<h2><a href="newsletter.html">El boletín del mes: oportunidades, reuniones y cultura de la red</a></h2>
+<p class="eyebrow">Substack · [mes y año]</p>
+<h2><a href="{e(SITE['substack'])}" target="_blank" rel="noopener">El boletín del mes: oportunidades, reuniones y cultura de la red</a></h2>
 <p>Cada mes reunimos en un solo correo lo que necesitas saber para trabajar y vivir el periodismo desde París.</p>
-<a class="link" href="newsletter.html">Leer el boletín</a></article>
+<a class="link" href="{e(SITE['substack'])}" target="_blank" rel="noopener">Leer el boletín</a></article>
 <aside class="side"><div class="box"><div class="box-head"><p>OPORTUNIDADES</p><a href="oportunidades.html">Ver todas</a></div>{mini}</div>
 <div class="night join"><p class="eyebrow">ÚNETE</p><p class="big">¿Eres periodista latinx en París? Este es tu espacio.</p><a class="btn btn-yellow" href="unete.html">Únete</a></div></aside>
 </div>
-<section class="wrap" style="padding-top:24px;padding-bottom:64px"><div class="sec-head"><h2>Newsletter</h2><a class="link" href="newsletter.html" style="text-decoration:none">Ver todos los boletines</a></div><div class="cards3">{cards}</div></section>
+<section class="wrap" style="padding-top:24px;padding-bottom:64px"><div class="sec-head"><h2>Substack</h2><a class="link" href="{e(SITE['substack'])}" target="_blank" rel="noopener" style="text-decoration:none">Ver en Substack</a></div><div class="cards3">{cards}</div></section>
 <section class="about"><div class="wrap about-in">
 <div class="about-copy"><p class="eyebrow">Quiénes somos</p><h2>Una red para quienes cuentan Latinoamérica desde París</h2><p>{x(SITE['mision'])}</p><a class="btn btn-night" href="directorio.html">Conoce a quienes la integran</a></div>
 <div class="people-mini"><div class="pm-grid">{avatars}</div><p class="muted" style="margin:24px 0 0;font-size:14px">Solo se publican los perfiles de quienes dan su autorización.</p></div>
@@ -248,18 +251,6 @@ def p_oportunidades():
     page("oportunidades.html", "Oportunidades", "oportunidades", body, "Convocatorias, becas y recursos para periodistas de Latinoamérica en París.")
 
 
-def p_newsletter():
-    cols = ["var(--red)", "var(--blue)", "var(--green)"]
-    partes = "".join(f'''<section class="part"><div class="k"><span class="dot" style="width:14px;height:14px;background:{cols[k % 3]}"></span><p>PARTE {k + 1}</p></div><h3>{x(pt['titulo'])}</h3><p>{x(pt['texto'])}</p><p class="pt">[Primer punto del boletín]</p><p class="pt">[Segundo punto del boletín]</p><p class="pt">[Tercer punto del boletín]</p></section>''' for k, pt in enumerate(SITE["boletin_partes"]))
-    arch = "".join(f'''<div class="archive-row"><p class="m">{x(b['mes'])}</p><p class="r">{x(b['resumen'])}</p>{enlace('Leer boletín', b.get('enlace', '')) if b.get('enlace') else ''}</div>''' for b in boletines_publicos())
-    body = f'''<section class="night"><div class="wrap band stack" style="gap:22px"><p class="eyebrow">Newsletter</p><h1 style="max-width:960px">Cada mes, lo que pasa en la red</h1><p class="lead">Un boletín mensual con tres partes: oportunidades, reuniones de la red y cultura de la red.</p>
-<form class="nl-form" data-form data-endpoint="{e(SITE['newsletter_endpoint'])}" data-to="{e(SITE['correo'])}" data-subject="Quiero recibir el boletín" aria-label="Recibir el boletín">
-<label class="vh" for="correo-boletin">Correo electrónico</label><input id="correo-boletin" type="email" required placeholder="tu@correo.com"><button class="btn btn-yellow" type="submit" style="font-size:18px">Recibir el boletín</button><p class="form-msg" role="status" style="flex:1 1 100%;margin:0"></p></form></div></section>
-<section class="wrap" style="padding-top:64px;padding-bottom:24px"><div class="sec-head"><h2>Último boletín</h2><p>[Mes y año] · Boletín n.º [número]</p></div><div class="parts">{partes}</div></section>
-<section class="wrap" style="padding-top:40px;padding-bottom:80px"><div class="sec-head" style="margin-bottom:8px"><h2>Boletines anteriores</h2></div>{arch}</section>'''
-    page("newsletter.html", "Newsletter", "newsletter", body, "Boletín mensual de la red: oportunidades, reuniones y cultura.")
-
-
 def p_unete():
     fondos = ["c0", "c1", "c2", "c3"]
     ben = "".join(f'<div class="benefit"><p class="n {fondos[k % 4]}" style="margin-top:2px">{k + 1}</p><div><h3>{x(b["titulo"])}</h3><p>{x(b["texto"])}</p></div></div>' for k, b in enumerate(SITE["beneficios"]))
@@ -297,6 +288,6 @@ FAVICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect w
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "favicon.svg").write_text(FAVICON, encoding="utf-8")
-    for fn in (p_index, p_quienes, p_directorio, p_oportunidades, p_newsletter, p_unete):
+    for fn in (p_index, p_quienes, p_directorio, p_oportunidades, p_unete):
         fn()
     print("Sitio generado en", OUT)
